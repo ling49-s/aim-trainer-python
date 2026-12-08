@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 游戏存档（个人成绩）
+aim_scores_3d.json
+
+# 采集/合成数据
+records/
