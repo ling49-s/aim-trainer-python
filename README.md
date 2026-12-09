@@ -9,6 +9,22 @@
 
 两个版本共用同一套玩法与计分：**命中 +1000 / 打空 −100（下限 0）**，每局 **60 秒**，4 个训练模式，BEST 本地持久化。
 
+## 下载即玩
+
+1. 到 [Releases](https://github.com/ling49-s/aim-trainer-python/releases) 下载最新的 `aim-trainer-python-v*.zip`
+2. 解压到任意文件夹
+3. 双击 **`开始游戏.cmd`**
+
+需要系统里有 Python 3.10 以上（[下载](https://www.python.org/downloads/)，安装时勾选 *Add python.exe to PATH*）。
+首次启动会自动 `pip install pygame-ce PyOpenGL`，之后秒开。没有 Python 时脚本会提示并给出下载地址。
+
+也可以手动跑：
+
+```bash
+pip install -r requirements.txt
+python aim_trainer3d.py
+```
+
 ---
 
 ## 3D 版（`aim_trainer3d.py`）
