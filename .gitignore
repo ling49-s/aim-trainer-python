@@ -7,3 +7,6 @@ aim_scores_3d.json
 
 # 采集/合成数据
 records/
+
+# 打包产物
+dist/
