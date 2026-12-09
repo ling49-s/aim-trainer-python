@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import random
 import sys
 import time
@@ -200,7 +201,19 @@ C_PANEL = (0.078, 0.106, 0.145)
 C_PANEL_HI = (0.106, 0.149, 0.204)
 C_LINE = (0.141, 0.196, 0.267)
 
-DATA_FILE = Path(__file__).resolve().with_name("aim_scores_3d.json")
+def data_dir() -> Path:
+    """可写目录：源码运行时用脚本所在目录，打包成 exe 后写 %APPDATA%。
+
+    安装到 Program Files 时程序目录是只读的，成绩和录制必须放到用户目录。
+    """
+    if getattr(sys, "frozen", False):
+        base = Path(os.environ.get("APPDATA") or Path.home()) / "AimTrainer"
+        base.mkdir(parents=True, exist_ok=True)
+        return base
+    return Path(__file__).resolve().parent
+
+
+DATA_FILE = data_dir() / "aim_scores_3d.json"
 
 
 # ────────────────────────────── 引擎（纯逻辑） ──────────────────────────────
@@ -1253,8 +1266,8 @@ class Game:
     def save_recording(self):
         if not self.recording or not self.shot_log:
             return None
-        folder = Path(__file__).resolve().parent / "records"
-        folder.mkdir(exist_ok=True)
+        folder = data_dir() / "records"
+        folder.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         path = folder / f"shots_{stamp}.json"
         payload = dict(self.round_meta)

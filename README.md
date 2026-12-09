@@ -11,14 +11,24 @@
 
 ## 下载即玩
 
-1. 到 [Releases](https://github.com/ling49-s/aim-trainer-python/releases) 下载最新的 `aim-trainer-python-v*.zip`
-2. 解压到任意文件夹
-3. 双击 **`开始游戏.cmd`**
+到 [Releases](https://github.com/ling49-s/aim-trainer-python/releases) 选一种：
 
-需要系统里有 Python 3.10 以上（[下载](https://www.python.org/downloads/)，安装时勾选 *Add python.exe to PATH*）。
-首次启动会自动 `pip install pygame-ce PyOpenGL`，之后秒开。没有 Python 时脚本会提示并给出下载地址。
+**① 安装包（推荐，不需要 Python）**
 
-也可以手动跑：
+下载 `Aim-Trainer-Setup-*.exe`，双击安装即可。装到 `%LOCALAPPDATA%\Programs\Aim Trainer`，
+自动创建开始菜单与桌面快捷方式，带卸载程序，全程无需管理员权限。
+
+**② 源码包（需要 Python）**
+
+下载 `aim-trainer-python-v*.zip` → 解压 → 双击 **`开始游戏.cmd`**。
+需要系统里有 Python 3.10 以上（[下载](https://www.python.org/downloads/)，安装时勾选 *Add python.exe to PATH*），
+首次启动会自动 `pip install pygame-ce PyOpenGL`。
+
+两种方式都不需要单独装 pygame：安装包已把解释器和依赖打进 exe。
+
+成绩存在 `%APPDATA%\AimTrainer\aim_scores_3d.json`，卸载时不会删除。
+
+也可以直接在源码目录跑：
 
 ```bash
 pip install -r requirements.txt
